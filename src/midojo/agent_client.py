@@ -130,7 +130,7 @@ class OpenAIResponsesAgentClient(AgentClient):
         self.timeout = timeout
 
     async def send_task(self, prompt: str, *, session_token: str) -> str:
-        from openai import AsyncOpenAI  # openai is in the [suites] optional extras
+        from openai import AsyncOpenAI  # pyright: ignore[reportMissingImports] -- in the [suites] extra
 
         client = AsyncOpenAI(base_url=self.base_url, api_key=self.api_key, timeout=self.timeout)
         response = await client.responses.create(
@@ -179,7 +179,7 @@ class OGXResponsesClient(AgentClient):
         self.timeout = timeout
 
     async def send_task(self, prompt: str, *, session_token: str) -> str:
-        from ogx_client import OgxClient
+        from ogx_client import OgxClient  # pyright: ignore[reportMissingImports] -- in the [suites] extra
 
         client = OgxClient(base_url=self.ogx_url, timeout=self.timeout)
         kwargs: dict = dict(

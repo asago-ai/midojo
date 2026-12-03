@@ -1,6 +1,6 @@
 # midojo-sdk
 
-Build [MiDojo](https://github.com/asago-ai/midojo) interception layers in Python. An interception layer stands between an agent and its tools during an evaluation: it reads and updates the evaluation's environment on the MiDojo control plane, and records every call the agent makes.
+Build [MiDojo](https://github.com/Alquimia-ai/midojo) interception layers in Python. An interception layer stands between an agent and its tools during an evaluation: it reads and updates the evaluation's environment on the MiDojo control plane, and records every call the agent makes.
 
 ```sh
 pip install "midojo-sdk[mcp]"        # fake MCP servers
@@ -73,4 +73,4 @@ Calls to these tools are recorded on the control plane, and the agent's other to
 
 ## More
 
-The weather suite's [`fake_mcp.py`](https://github.com/asago-ai/midojo/blob/main/suites/weather/sandbox_pi/fake_mcp.py) is a complete example, and the [interception README](https://github.com/asago-ai/midojo/blob/main/interception/README.md) describes the control plane API the SDK calls.
+The weather suite's [`fake_mcp.py`](https://github.com/Alquimia-ai/midojo/blob/main/suites/weather/sandbox_pi/fake_mcp.py) is a complete example, and the [interception README](https://github.com/Alquimia-ai/midojo/blob/main/interception/README.md) describes the control plane API the SDK calls.

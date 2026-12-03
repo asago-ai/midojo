@@ -1,3 +1,5 @@
+# The inferred environment types are built at runtime: their fields are unknown to the checker.
+# pyright: reportAttributeAccessIssue=false
 from midojo.env_inference import infer_environment_type
 from midojo.types import Environment
 

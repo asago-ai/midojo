@@ -19,8 +19,9 @@ from typing import Protocol
 
 from pydantic import BaseModel
 
-from midojo.runtimes.openshell import OpenShellRuntime
 from midojo.suite_definition import AgentRuntimeDefinition, OpenShellRuntimeDefinition
+
+OPENSHELL_EXTRA_HINT = "The openshell agent runtime needs the OpenShell SDK: pip install 'midojo[openshell]'"
 
 
 class AgentRuntime(Protocol):
@@ -92,8 +93,18 @@ class UnmanagedRuntime:
 
 
 def build_runtime(suite_name: str, definition: AgentRuntimeDefinition) -> AgentRuntime:
-    """Construct the runtime a suite declares."""
+    """Construct the runtime a suite declares.
+
+    The OpenShell runtime is imported here, not at module load, so suites with an unmanaged
+    agent (and everything that only reads suites) work without the ``openshell`` extra.
+    """
     if isinstance(definition, OpenShellRuntimeDefinition):
+        try:
+            from midojo.runtimes.openshell import OpenShellRuntime
+        except ModuleNotFoundError as exc:
+            if exc.name and exc.name.split(".")[0] in {"openshell", "grpc", "google"}:
+                raise ModuleNotFoundError(f"{OPENSHELL_EXTRA_HINT} ({exc.name} is missing)", name=exc.name) from exc
+            raise
         return OpenShellRuntime(
             suite_name,
             image=definition.image,

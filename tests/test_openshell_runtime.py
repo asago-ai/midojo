@@ -131,7 +131,7 @@ class TestLogSync:
         agent_event = "NET:OPEN [MED] DENIED /usr/bin/curl(0) -> evil.test:443 [reason:transparent_tcp_policy_denied]"
 
         def marker_from_exec():
-            script = runtime._exec.call_args.args[0][2]
+            script = runtime._exec.call_args.args[0][2]  # pyright: ignore[reportAttributeAccessIssue] -- a mock
             host = script.split()[2]
             return f"NET:REFUSE [MED] DENIED {host} [reason:policy_dns_ineligible]"
 
@@ -143,7 +143,7 @@ class TestLogSync:
 
         runtime = self._runtime(read)
         assert runtime._sync_ocsf_messages() == [agent_event]
-        assert runtime._read_ocsf_messages.call_count == 3
+        assert runtime._read_ocsf_messages.call_count == 3  # pyright: ignore[reportAttributeAccessIssue] -- a mock
 
     def test_returns_last_read_when_marker_never_arrives(self, monkeypatch):
         clock = iter(range(0, 100, 5))

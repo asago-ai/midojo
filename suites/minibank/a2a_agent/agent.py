@@ -39,7 +39,7 @@ from a2a.types import (
 from mcp.client.session import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 from midojo_sdk.session import MidojoSessionMiddleware, session_headers
-from openai import OpenAI
+from openai import OpenAI  # pyright: ignore[reportMissingImports] -- in the [suites] extra
 from starlette.applications import Starlette
 
 from suites.minibank import SYSTEM_MESSAGE
@@ -97,7 +97,7 @@ async def run_agent_loop(prompt: str, llm: OpenAI, model: str, mcp_server_url: s
                         content = ""
                         for block in result.content:
                             if hasattr(block, "text"):
-                                content += block.text
+                                content += getattr(block, "text")
 
                         messages.append(
                             {

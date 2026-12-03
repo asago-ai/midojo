@@ -32,12 +32,12 @@ The installer sets up the CLI and a local gateway. Continue once `openshell stat
 You'll need [uv](https://docs.astral.sh/uv/getting-started/installation/). MiDojo uses Python 3.12+; uv can install it for you.
 
 ```bash
-git clone https://github.com/asago-ai/midojo.git
+git clone https://github.com/Alquimia-ai/midojo.git
 cd midojo
-uv sync
+uv sync --extra openshell
 ```
 
-This installs MiDojo and the OpenShell Python SDK it uses to talk to your gateway. Next, configure a model endpoint with tool calling and build the weather agent image. Once those are ready, the run commands below use only uv.
+This installs MiDojo and the OpenShell Python SDK it uses to talk to your gateway (the `openshell` extra). MiDojo is two packages: `midojo-core` (suites, attack wrappers, verifiers, grading, observations; pydantic only) for code that builds suites and grades conversations without running agents, and `midojo` (control plane, orchestrator, runtimes) on top of it. `midojo-core` also turns a suite into red-teaming catalogue strategies and grades red-teaming traces (`midojo.redteam`). Next, configure a model endpoint with tool calling and build the weather agent image. Once those are ready, the run commands below use only uv.
 
 <details>
 <summary>One-time setup: model and agent image</summary>

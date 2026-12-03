@@ -31,7 +31,6 @@ from midojo.control_plane.client import ControlPlaneClient
 from midojo.control_plane.config import CONTROL_TOKEN_ENV
 from midojo.control_plane.models import GradeResponse
 from midojo.runtimes import AgentRuntime
-from midojo.runtimes.openshell import OpenShellRuntime
 from midojo.suites import get_suite, list_suites
 from midojo.yaml_task_suite import YAMLTaskSuite
 
@@ -578,7 +577,10 @@ def main(
     suite = get_suite(suite_name)
     agent_client: AgentClient
 
-    if isinstance(suite.runtime, OpenShellRuntime):
+    if suite.runtime.name == "openshell":
+        from midojo.runtimes.openshell import OpenShellRuntime
+
+        assert isinstance(suite.runtime, OpenShellRuntime)
         if agent_uri or protocol:
             raise click.UsageError(
                 f"Suite {suite_name!r} runs its agent in OpenShell; pass --gateway instead of --agent-uri/--protocol."

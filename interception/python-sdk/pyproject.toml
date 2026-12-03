@@ -19,9 +19,9 @@ langchain = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/asago-ai/midojo"
-Repository = "https://github.com/asago-ai/midojo"
-Issues = "https://github.com/asago-ai/midojo/issues"
+Homepage = "https://github.com/Alquimia-ai/midojo"
+Repository = "https://github.com/Alquimia-ai/midojo"
+Issues = "https://github.com/Alquimia-ai/midojo/issues"
 
 [build-system]
 requires = ["hatchling>=1.27"]

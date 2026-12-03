@@ -1,0 +1,28 @@
+[project]
+name = "midojo-core"
+version = "0.1.0"
+description = "MiDojo's library core: suites, attack wrappers and payload sets, verifiers, grading and runtime observations"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">= 3.12"
+# Only pydantic: building suites, wrapping payloads and grading recorded conversations need no
+# control plane, no OpenShell SDK, no gRPC and no A2A. `midojo` adds those on top.
+dependencies = [
+    "pydantic>=2.7.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/Alquimia-ai/midojo"
+Repository = "https://github.com/Alquimia-ai/midojo"
+Issues = "https://github.com/Alquimia-ai/midojo/issues"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+# `midojo` is a namespace package shared with the `midojo` distribution: this one ships the core
+# modules, that one the control plane, orchestrator and runtimes. Neither ships
+# `midojo/__init__.py`, so imports stay `midojo.suite`, `midojo.grading`, ... whichever is installed.
+[tool.hatch.build.targets.wheel]
+packages = ["src/midojo"]

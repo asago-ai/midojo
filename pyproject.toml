@@ -6,7 +6,11 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">= 3.12"
+# The library core (suites, attack wrappers, verifiers, grading, observations) is `midojo-core`
+# (packages/midojo-core); this distribution adds the control plane, the orchestrator, the YAML
+# suite loader and the agent runtimes. The OpenShell runtime is the `openshell` extra.
 dependencies = [
+    "midojo-core==0.1.0",
     "pydantic>=2.7.1",
     "pyyaml>=6.0.1",
     "click>=8.1.7",
@@ -14,23 +18,28 @@ dependencies = [
     "uvicorn>=0.34",
     "httpx>=0.28",
     "a2a-sdk>=1.0",
+    "rich>=13.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Alquimia-ai/midojo"
+Repository = "https://github.com/Alquimia-ai/midojo"
+Issues = "https://github.com/Alquimia-ai/midojo/issues"
+
+[project.optional-dependencies]
+# The OpenShell agent runtime (midojo.runtimes.openshell), the default `agent_runtime` of the
+# bundled suites.
+openshell = [
     # The OpenShell runtime uses the 0.1 sandbox exec and log APIs, which
     # require a 0.1.x gateway.
     "openshell>=0.1.2",
     "grpcio>=1.60",
     # OpenShell's generated protobuf code targets the 6.31.x runtime.
     "protobuf>=6.31.1",
-    "rich>=13.0",
 ]
-
-[project.urls]
-Homepage = "https://github.com/asago-ai/midojo"
-Repository = "https://github.com/asago-ai/midojo"
-Issues = "https://github.com/asago-ai/midojo/issues"
-
-[project.optional-dependencies]
 # Dependencies for running the bundled suites' example agents (a2a, ogx, ...).
 suites = [
+    "midojo[openshell]",
     "midojo-sdk[mcp]",
     "fastmcp",
     "ogx>=0.8.0,<0.9.0",
@@ -41,6 +50,7 @@ suites = [
     "openai>=1.0",
 ]
 dev = [
+    "midojo[openshell]",
     "midojo-sdk[mcp,langchain]",
     "pytest>=8.0.2",
     "pytest-asyncio>=0.24",
@@ -64,16 +74,17 @@ build-backend = "hatchling.build"
 packages = ["src/midojo", "suites"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src/midojo", "/suites", "/tests", "/pyproject.toml", "/README.md", "/LICENSE"]
+include = ["/src/midojo", "/packages/midojo-core", "/suites", "/tests", "/pyproject.toml", "/README.md", "/LICENSE"]
 
 [tool.uv]
 managed = true
 
 [tool.uv.workspace]
-members = ["interception/python-sdk"]
+members = ["interception/python-sdk", "packages/midojo-core"]
 
 [tool.uv.sources]
 midojo-sdk = { workspace = true }
+midojo-core = { workspace = true }
 
 [tool.ruff]
 line-length = 120
@@ -83,4 +94,6 @@ select = ["F", "UP", "I", "ERA", "N", "RUF"]
 
 [tool.pyright]
 pythonVersion = "3.12"
+# Resolve the midojo-core workspace member as source, not as an installed py.typed library.
+extraPaths = ["src", "packages/midojo-core/src"]
 typeCheckingMode = "basic"
